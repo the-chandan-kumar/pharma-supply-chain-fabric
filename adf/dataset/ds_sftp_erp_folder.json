@@ -1,0 +1,16 @@
+{
+  "name": "ds_sftp_erp_folder",
+  "properties": {
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "ls_sftp_erp",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {
+      "location": {
+        "type": "SftpLocation",
+        "folderPath": "/exports/sales_orders"
+      }
+    }
+  }
+}

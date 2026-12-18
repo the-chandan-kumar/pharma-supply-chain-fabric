@@ -1,0 +1,37 @@
+product_code,brand_name,generic_name,strength,dosage_form,therapeutic_area,pack_size,mrp_inr,ptr_inr,pts_inr,unit_cost_inr,cold_chain_flag,shelf_life_months
+CP1001,Novaato 10,Atorvastatin,10 mg,Tablet,Cardiology,10,112,80.0,72.0,28.72,N,24
+CP1002,Theriato 20,Atorvastatin,20 mg,Tablet,Cardiology,10,189,135.0,121.5,51.85,N,24
+CP1003,Mediaml 5,Amlodipine,5 mg,Tablet,Cardiology,10,58,41.43,37.29,15.05,N,36
+CP1004,Vasotel 40,Telmisartan,40 mg,Tablet,Cardiology,10,96,68.57,61.71,30.55,N,24
+CP1005,Pyraclo 75,Clopidogrel,75 mg,Tablet,Cardiology,10,132,94.29,84.86,33.5,N,24
+CP1006,Gastramet 50,Metoprolol,50 mg,Tablet,Cardiology,10,74,52.86,47.57,18.33,N,36
+CP1007,Vasomet 500,Metformin,500 mg,Tablet,Diabetology,15,38,27.14,24.43,10.19,N,36
+CP1008,Pyramet 1000,Metformin SR,1000 mg,Tablet,Diabetology,15,89,63.57,57.21,27.6,N,24
+CP1009,Pyragli 2,Glimepiride,2 mg,Tablet,Diabetology,10,92,65.71,59.14,24.47,N,24
+CP1010,Novasit 100,Sitagliptin,100 mg,Tablet,Diabetology,10,315,225.0,202.5,101.09,N,24
+CP1011,Gastrains 100,Insulin Glargine,100 IU/ml,Injection,Diabetology,1,698,498.57,448.71,187.33,Y,18
+CP1012,Zenoins 40,Insulin Human Mix 30/70,40 IU/ml,Injection,Diabetology,1,172,122.86,110.57,47.25,Y,18
+CP1013,Cardiamo 500,Amoxicillin,500 mg,Capsule,Anti-infectives,10,84,60.0,54.0,27.49,N,24
+CP1014,Gluamo 625,Amoxicillin + Clavulanate,625 mg,Tablet,Anti-infectives,10,205,146.43,131.79,65.72,N,24
+CP1015,Respiazi 500,Azithromycin,500 mg,Tablet,Anti-infectives,3,119,85.0,76.5,32.68,N,36
+CP1016,Medicef 200,Cefixime,200 mg,Tablet,Anti-infectives,10,109,77.86,70.07,38.03,N,24
+CP1017,Respicef 1,Ceftriaxone,1 g,Injection,Anti-infectives,1,64,45.71,41.14,16.35,N,24
+CP1018,Gastradox 100,Doxycycline,100 mg,Capsule,Anti-infectives,10,51,36.43,32.79,13.0,N,36
+CP1019,Respipar 500,Paracetamol,500 mg,Tablet,Analgesics,15,22,15.71,14.14,6.83,N,48
+CP1020,Cardipar 650,Paracetamol,650 mg,Tablet,Analgesics,15,31,22.14,19.93,10.05,N,48
+CP1021,Pyradic 50,Diclofenac,50 mg,Tablet,Analgesics,10,28,20.0,18.0,7.22,N,36
+CP1022,Gastraace 100/325,Aceclofenac + Paracetamol,100/325 mg,Tablet,Analgesics,10,64,45.71,41.14,16.19,N,24
+CP1023,Curaibu 400,Ibuprofen,400 mg,Tablet,Analgesics,15,19,13.57,12.21,6.36,N,36
+CP1024,Zenomon 10/5,Montelukast + Levocetirizine,10/5 mg,Tablet,Respiratory,10,156,111.43,100.29,53.2,N,24
+CP1025,Respisal 100,Salbutamol,100 mcg,Inhaler,Respiratory,1,148,105.71,95.14,45.49,N,24
+CP1026,Theribud 200/6,Budesonide + Formoterol,200/6 mcg,Inhaler,Respiratory,1,402,287.14,258.43,101.26,N,24
+CP1027,Novalev 5,Levocetirizine,5 mg,Tablet,Respiratory,10,46,32.86,29.57,12.38,N,36
+CP1028,Curaamb 30,Ambroxol Syrup,30 mg/5 ml,Syrup,Respiratory,1,98,70.0,63.0,34.49,N,24
+CP1029,Medipan 40,Pantoprazole,40 mg,Tablet,Gastro,15,128,91.43,82.29,43.39,N,24
+CP1030,Gastrarab 20/30,Rabeprazole + Domperidone,20/30 mg,Capsule,Gastro,15,146,104.29,93.86,40.1,N,24
+CP1031,Novaond 4,Ondansetron,4 mg,Tablet,Gastro,10,68,48.57,43.71,22.81,N,36
+CP1032,Gluora 21.8,Oral Rehydration Salts,21.8 g,Sachet,Gastro,1,21,15.0,13.5,5.98,N,36
+CP1033,Medihep 20,Hepatitis B Vaccine,20 mcg/ml,Injection,Vaccines,1,285,203.57,183.21,90.49,Y,24
+CP1034,Theritet 0.5,Tetanus Toxoid Vaccine,0.5 ml,Injection,Vaccines,1,32,22.86,20.57,11.09,Y,24
+CP1035,Novainf 0.5,Influenza Vaccine (Quadrivalent),0.5 ml,Injection,Vaccines,1,1650,1178.57,1060.71,415.95,Y,12
+CP1036,Novarab 2.5,Rabies Vaccine,2.5 IU,Injection,Vaccines,1,395,282.14,253.93,103.88,Y,36

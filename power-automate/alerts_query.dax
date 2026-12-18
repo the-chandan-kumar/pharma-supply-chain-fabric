@@ -1,0 +1,12 @@
+DEFINE
+    VAR _yesterday = VALUE ( FORMAT ( TODAY () - 1, "yyyyMMdd" ) )
+EVALUATE
+SELECTCOLUMNS (
+    FILTER ( gold_daily_alerts, gold_daily_alerts[date_key] = _yesterday && gold_daily_alerts[alert_any] = TRUE () ),
+    "Depot", gold_daily_alerts[depot_code],
+    "Shipments", gold_daily_alerts[shipments],
+    "OTIF %", gold_daily_alerts[otif_pct],
+    "OTIF 7-day %", gold_daily_alerts[otif_7d_pct],
+    "Excursion shipments", gold_daily_alerts[excursion_shipments],
+    "Excursion minutes", gold_daily_alerts[excursion_minutes]
+)

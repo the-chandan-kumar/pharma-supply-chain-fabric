@@ -1,0 +1,45 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.35; ranksep=0.55;
+  graph [fontname="Helvetica", fontsize=12, bgcolor="white", pad=0.3];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", color="#5f6b7a", fillcolor="#ffffff", penwidth=1.2, margin="0.18,0.08"];
+  edge  [fontname="Helvetica", fontsize=9, color="#5f6b7a", arrowsize=0.7];
+
+  subgraph cluster_src { label="Source systems"; style="rounded,dashed"; color="#9aa5b1"; fontcolor="#3b4450";
+    erp  [label="ERP\nsales orders\n(CSV over SFTP)"];
+    wms  [label="Warehouse system\ninventory snapshots\n(REST API, JSON Lines)"];
+    iot  [label="Cold-chain loggers\nshipment telemetry\n(REST API, JSON)"];
+    mst  [label="Master data\nproducts, depots,\ndistributors (CSV)"];
+  }
+
+  subgraph cluster_azure { label="Azure"; style="rounded"; color="#0078d4"; fontcolor="#0078d4"; fillcolor="#f2f8fd"; style="rounded,filled";
+    kv   [label="Key Vault\nsecrets", fillcolor="#e8f1fb"];
+    adf  [label="Azure Data Factory\npl_ingest_pharma_sources\nincremental copy, daily 05:30 IST", fillcolor="#e8f1fb"];
+    adls [label="ADLS Gen2\n'landing' container", fillcolor="#e8f1fb"];
+  }
+
+  subgraph cluster_fabric { label="Microsoft Fabric  |  workspace: Pharma Supply Chain  |  lakehouse: lh_pharma"; style="rounded,filled"; color="#117865"; fillcolor="#f1f8f6"; fontcolor="#117865";
+    sc   [label="OneLake shortcut\nFiles/landing", fillcolor="#e3f2ee"];
+    br   [label="Bronze\nraw Delta tables\n+ lineage columns\n+ ingestion log", fillcolor="#f3e7d9", color="#a0522d"];
+    sv   [label="Silver\ncleansed, typed, deduped\nMERGE upserts\nrejected-rows table", fillcolor="#e9ecef", color="#6c757d"];
+    gd   [label="Gold\nstar schema\n4 dims, 3 facts\n+ daily alerts table", fillcolor="#fbf1c7", color="#b8860b"];
+    dq   [label="Data-quality gate\n15 checks\ndq_check_results", fillcolor="#e3f2ee"];
+    pl   [label="Fabric pipeline\npl_pharma_medallion_daily\n06:30 IST", fillcolor="#e3f2ee"];
+    sm   [label="Semantic model\nDirect Lake, 29 measures\nRLS by region", fillcolor="#e3f2ee"];
+    sql  [label="SQL analytics endpoint\nT-SQL views", fillcolor="#e3f2ee"];
+  }
+
+  pbi  [label="Power BI report\n5 pages", fillcolor="#fff4ce", color="#c19c00"];
+  pa   [label="Power Automate\ndaily depot alerts\n(email + Teams)", fillcolor="#e6eefc", color="#2f5bb7"];
+  usr  [label="Depot managers\nSupply chain head\nQA", shape=box, fillcolor="#f8f9fa"];
+
+  erp -> adf; wms -> adf; iot -> adf; mst -> adf;
+  kv -> adf [style=dashed, label="secrets"];
+  adf -> adls -> sc;
+  br -> sv [label=" nb_02"]; sv -> gd [label=" nb_03"]; gd -> dq [label=" nb_04"];
+  sc -> br [label=" nb_01"];
+  pl -> br [style=dotted, label=" orchestrates"];
+  dq -> sm [label="refresh only\nif PASSED"];
+  gd -> sql;
+  sm -> pbi -> usr;
+  sm -> pa -> usr;
+}

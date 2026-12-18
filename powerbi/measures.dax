@@ -1,0 +1,117 @@
+// ============================================================================
+// sm_pharma_supply_chain - DAX measures (Direct Lake semantic model)
+// Measures live in a dedicated _Measures table, grouped by display folder.
+// ============================================================================
+
+// ---- Sales ----------------------------------------------------------------
+Net Revenue =
+SUM ( fact_sales_line[net_value_inr] )
+
+Gross Margin =
+SUM ( fact_sales_line[gross_margin_inr] )
+
+Gross Margin % =
+DIVIDE ( [Gross Margin], [Net Revenue] )
+
+Returns Value =
+CALCULATE ( -[Net Revenue], fact_sales_line[is_return] = TRUE () )
+
+Return Rate % =
+DIVIDE ( [Returns Value], CALCULATE ( [Net Revenue], fact_sales_line[is_return] = FALSE () ) )
+
+Net Revenue PY =
+CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Net Revenue FYTD =
+TOTALYTD ( [Net Revenue], dim_date[date], "31/3" )
+
+Net Revenue MoM % =
+VAR _prev = CALCULATE ( [Net Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN DIVIDE ( [Net Revenue] - _prev, _prev )
+
+Active Distributors =
+CALCULATE (
+    DISTINCTCOUNT ( fact_sales_line[distributor_id] ),
+    fact_sales_line[is_return] = FALSE ()
+)
+
+// ---- Service level ----------------------------------------------------------
+Fill Rate % =
+VAR _sales = FILTER ( fact_sales_line, fact_sales_line[is_return] = FALSE () )
+RETURN DIVIDE ( SUMX ( _sales, fact_sales_line[invoiced_qty] ), SUMX ( _sales, fact_sales_line[ordered_qty] ) )
+
+Shipments =
+COUNTROWS ( fact_shipment )
+
+OTIF % =
+DIVIDE ( CALCULATE ( [Shipments], fact_shipment[is_otif] = TRUE () ), [Shipments] )
+
+On Time % =
+DIVIDE ( CALCULATE ( [Shipments], fact_shipment[is_on_time] = TRUE () ), [Shipments] )
+
+In Full % =
+DIVIDE ( CALCULATE ( [Shipments], fact_shipment[is_in_full] = TRUE () ), [Shipments] )
+
+OTIF Target % = 0.90
+
+OTIF Gap pts =
+( [OTIF %] - [OTIF Target %] ) * 100
+
+Avg Transit Hours =
+AVERAGE ( fact_shipment[transit_hours] )
+
+// ---- Cold chain ---------------------------------------------------------------
+Cold Chain Shipments =
+CALCULATE ( [Shipments], fact_shipment[is_cold_chain] = TRUE () )
+
+Excursion Shipments =
+CALCULATE ( [Shipments], fact_shipment[has_excursion] = TRUE () )
+
+Excursion Rate % =
+DIVIDE ( [Excursion Shipments], [Cold Chain Shipments] )
+
+Excursion Minutes =
+SUM ( fact_shipment[excursion_minutes] )
+
+// ---- Inventory (semi-additive: take the last snapshot in the period) ------------
+Last Snapshot Key =
+CALCULATE ( MAX ( fact_inventory_batch[snapshot_date_key] ), ALLSELECTED ( dim_product ), ALLSELECTED ( dim_depot ) )
+
+Stock Value =
+VAR _last = [Last Snapshot Key]
+RETURN CALCULATE ( SUM ( fact_inventory_batch[stock_value_inr] ), fact_inventory_batch[snapshot_date_key] = _last )
+
+Near Expiry Value =
+VAR _last = [Last Snapshot Key]
+RETURN CALCULATE (
+    SUM ( fact_inventory_batch[stock_value_inr] ),
+    fact_inventory_batch[snapshot_date_key] = _last,
+    fact_inventory_batch[is_near_expiry] = TRUE ()
+)
+
+Near Expiry % of Stock =
+DIVIDE ( [Near Expiry Value], [Stock Value] )
+
+Expired Write-off Value =
+VAR _last = [Last Snapshot Key]
+RETURN CALCULATE (
+    SUM ( fact_inventory_batch[stock_value_inr] ),
+    fact_inventory_batch[snapshot_date_key] = _last,
+    fact_inventory_batch[is_expired] = TRUE ()
+)
+
+Weeks of Cover =
+VAR _weeklyCogs = DIVIDE ( SUM ( fact_sales_line[cogs_inr] ), DISTINCTCOUNT ( dim_date[week_start] ) )
+RETURN DIVIDE ( [Stock Value], _weeklyCogs )
+
+// ---- Formatting helpers ------------------------------------------------------
+OTIF Status Colour =
+SWITCH (
+    TRUE (),
+    [OTIF %] >= [OTIF Target %], "#2E7D32",
+    [OTIF %] >= [OTIF Target %] - 0.05, "#F9A825",
+    "#C62828"
+)
+
+Revenue (Cr) Label =
+FORMAT ( [Net Revenue] / 1e7, "₹#,0.00 Cr" )

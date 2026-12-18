@@ -1,0 +1,16 @@
+batch_id,check_name,table_name,severity,status,observed,checked_at
+b001,fk_order_date_key,fact_sales_line,CRITICAL,PASS,0 orphan rows,2026-12-17 05:39:29.501263
+b001,fk_depot_code,fact_shipment,CRITICAL,PASS,0 orphan rows,2026-12-17 05:39:29.631752
+b001,fk_product_code,fact_inventory_batch,CRITICAL,PASS,0 orphan rows,2026-12-17 05:39:29.746267
+b001,reject_rate,silver_rejected_order_lines,WARNING,PASS,138 rows (0.3%),2026-12-17 05:39:30.083822
+b001,no_negative_qty_on_sales,fact_sales_line,CRITICAL,PASS,0 rows,2026-12-17 05:39:30.220182
+b001,invoiced_not_above_ordered,fact_sales_line,WARNING,PASS,0 rows,2026-12-17 05:39:30.327197
+b001,telemetry_present_and_plausible,fact_shipment,WARNING,PASS,0 shipments,2026-12-17 05:39:30.441543
+b001,inventory_freshness,silver_inventory_snapshots,WARNING,PASS,"latest snapshot 2026-03-31, 0 days behind orders",2026-12-17 05:39:30.651921
+b001,unique_key,fact_sales_line,CRITICAL,PASS,0 duplicate keys,2026-12-17 05:39:28.022238
+b001,unique_key,fact_shipment,CRITICAL,PASS,0 duplicate keys,2026-12-17 05:39:28.425534
+b001,unique_key,fact_inventory_batch,CRITICAL,PASS,0 duplicate keys,2026-12-17 05:39:28.684711
+b001,unique_key,dim_product,CRITICAL,PASS,0 duplicate keys,2026-12-17 05:39:28.811686
+b001,unique_key,dim_distributor,CRITICAL,PASS,0 duplicate keys,2026-12-17 05:39:28.925995
+b001,fk_product_code,fact_sales_line,CRITICAL,PASS,0 orphan rows,2026-12-17 05:39:29.175840
+b001,fk_distributor_id,fact_sales_line,CRITICAL,PASS,0 orphan rows,2026-12-17 05:39:29.313532

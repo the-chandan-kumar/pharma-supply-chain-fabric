@@ -1,0 +1,10 @@
+{
+  "name": "ls_adls_landing",
+  "properties": {
+    "type": "AzureBlobFS",
+    "description": "ADLS Gen2 landing zone. Authenticated with the data factory's system-assigned managed identity (Storage Blob Data Contributor). The 'landing' container is exposed to the Fabric Lakehouse as a OneLake shortcut.",
+    "typeProperties": {
+      "url": "https://<storage-account>.dfs.core.windows.net/"
+    }
+  }
+}

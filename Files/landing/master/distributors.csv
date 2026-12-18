@@ -1,0 +1,90 @@
+distributor_id,distributor_name,city,state,serving_depot,tier,credit_days,onboarded_on
+D0001,"Ganesh Medicos, Mumbai",Mumbai,Maharashtra,DEP-MUM,B,30,2024-03-31
+D0002,"Ganesh Pharma, Mumbai",Mumbai,Maharashtra,DEP-MUM,C,15,2020-07-27
+D0003,"Sai Pharma, Mumbai",Mumbai,Maharashtra,DEP-MUM,B,15,2020-05-14
+D0004,"Balaji Healthcare, Mumbai",Mumbai,Maharashtra,DEP-MUM,C,45,2023-02-23
+D0005,"Lakshmi Medicos, Pune",Pune,Maharashtra,DEP-MUM,B,30,2024-07-22
+D0006,"Sunrise Medi Links, Pune",Pune,Maharashtra,DEP-MUM,B,21,2023-09-19
+D0007,"Om Medical Agencies, Nagpur",Nagpur,Maharashtra,DEP-MUM,C,21,2019-10-18
+D0008,"Sunrise Pharma Distributors, Nagpur",Nagpur,Maharashtra,DEP-MUM,B,45,2023-12-08
+D0009,"Lakshmi Medical Agencies, Nagpur",Nagpur,Maharashtra,DEP-MUM,C,15,2024-01-09
+D0010,"Balaji Pharma Distributors, Nashik",Nashik,Maharashtra,DEP-MUM,B,21,2023-02-02
+D0011,"Shree Drug House, Nashik",Nashik,Maharashtra,DEP-MUM,C,21,2023-09-11
+D0012,"New Drug House, Nashik",Nashik,Maharashtra,DEP-MUM,C,21,2019-09-19
+D0013,"Sri Medical Agencies, Panaji",Panaji,Goa,DEP-MUM,B,45,2018-03-21
+D0014,"New Pharma, Panaji",Panaji,Goa,DEP-MUM,C,30,2020-09-07
+D0015,"Sai Healthcare, Panaji",Panaji,Goa,DEP-MUM,C,15,2018-12-17
+D0016,"Apex Pharma Distributors, New Delhi",New Delhi,Delhi,DEP-DEL,C,21,2019-06-10
+D0017,"Apex Medicos, New Delhi",New Delhi,Delhi,DEP-DEL,B,45,2020-05-17
+D0018,"Maa Drug House, New Delhi",New Delhi,Delhi,DEP-DEL,B,30,2022-11-30
+D0019,"Prime Pharma Distributors, New Delhi",New Delhi,Delhi,DEP-DEL,B,15,2021-10-16
+D0020,"Ganesh Healthcare, Gurugram",Gurugram,Haryana,DEP-DEL,A,15,2020-07-26
+D0021,"Om Medical Agencies, Gurugram",Gurugram,Haryana,DEP-DEL,C,15,2023-10-07
+D0022,"Lakshmi Life Sciences Traders, Lucknow",Lucknow,Uttar Pradesh,DEP-DEL,B,21,2024-05-27
+D0023,"Apex Healthcare, Lucknow",Lucknow,Uttar Pradesh,DEP-DEL,C,45,2020-02-19
+D0024,"New Medi Links, Jaipur",Jaipur,Rajasthan,DEP-DEL,B,45,2023-03-28
+D0025,"Sai Pharma Distributors, Jaipur",Jaipur,Rajasthan,DEP-DEL,A,30,2019-03-24
+D0026,"Maa Healthcare, Chandigarh",Chandigarh,Chandigarh,DEP-DEL,B,21,2022-09-25
+D0027,"Sri Drug House, Chandigarh",Chandigarh,Chandigarh,DEP-DEL,B,15,2022-12-21
+D0028,"New Medical Agencies, Dehradun",Dehradun,Uttarakhand,DEP-DEL,C,15,2019-01-18
+D0029,"Ganesh Medicos, Dehradun",Dehradun,Uttarakhand,DEP-DEL,B,45,2020-05-25
+D0030,"Mahavir Medical Agencies, Dehradun",Dehradun,Uttarakhand,DEP-DEL,A,15,2022-05-19
+D0031,"Lakshmi Life Sciences Traders, Dehradun",Dehradun,Uttarakhand,DEP-DEL,B,45,2019-09-27
+D0032,"Krishna Healthcare, Kolkata",Kolkata,West Bengal,DEP-KOL,C,15,2021-07-08
+D0033,"Sai Medical Agencies, Kolkata",Kolkata,West Bengal,DEP-KOL,B,21,2018-08-21
+D0034,"Om Medicos, Patna",Patna,Bihar,DEP-KOL,A,15,2020-08-21
+D0035,"Mahavir Pharma Distributors, Patna",Patna,Bihar,DEP-KOL,C,21,2024-06-29
+D0036,"Sai Pharma Distributors, Patna",Patna,Bihar,DEP-KOL,B,30,2020-12-04
+D0037,"Maa Pharma, Patna",Patna,Bihar,DEP-KOL,B,45,2019-06-21
+D0038,"Krishna Life Sciences Traders, Bhubaneswar",Bhubaneswar,Odisha,DEP-KOL,B,15,2018-02-08
+D0039,"Prime Pharma Distributors, Bhubaneswar",Bhubaneswar,Odisha,DEP-KOL,A,21,2023-09-04
+D0040,"Lakshmi Medicos, Bhubaneswar",Bhubaneswar,Odisha,DEP-KOL,C,15,2020-09-27
+D0041,"Arihant Drug House, Bhubaneswar",Bhubaneswar,Odisha,DEP-KOL,A,30,2023-12-07
+D0042,"Krishna Pharma Distributors, Guwahati",Guwahati,Assam,DEP-KOL,C,21,2020-12-19
+D0043,"New Pharma Distributors, Guwahati",Guwahati,Assam,DEP-KOL,C,21,2021-01-20
+D0044,"Maa Pharma, Ranchi",Ranchi,Jharkhand,DEP-KOL,B,30,2023-09-02
+D0045,"Apex Drug House, Ranchi",Ranchi,Jharkhand,DEP-KOL,C,15,2019-01-14
+D0046,"Sunrise Drug House, Ranchi",Ranchi,Jharkhand,DEP-KOL,A,30,2019-06-20
+D0047,"Lakshmi Medicos, Chennai",Chennai,Tamil Nadu,DEP-CHE,C,45,2024-04-16
+D0048,"Shree Pharma Distributors, Chennai",Chennai,Tamil Nadu,DEP-CHE,A,21,2024-02-13
+D0049,"Sai Pharma, Chennai",Chennai,Tamil Nadu,DEP-CHE,B,21,2022-10-27
+D0050,"Jai Medical Agencies, Chennai",Chennai,Tamil Nadu,DEP-CHE,B,15,2022-01-05
+D0051,"Ganesh Pharma Distributors, Coimbatore",Coimbatore,Tamil Nadu,DEP-CHE,B,45,2019-09-26
+D0052,"Ganesh Medicos, Coimbatore",Coimbatore,Tamil Nadu,DEP-CHE,C,21,2022-08-16
+D0053,"Sri Pharma, Madurai",Madurai,Tamil Nadu,DEP-CHE,C,45,2020-10-13
+D0054,"Lakshmi Medicos, Madurai",Madurai,Tamil Nadu,DEP-CHE,C,15,2022-04-16
+D0055,"Apex Healthcare, Kochi",Kochi,Kerala,DEP-CHE,A,45,2021-12-03
+D0056,"Krishna Healthcare, Kochi",Kochi,Kerala,DEP-CHE,B,21,2022-06-21
+D0057,"Lakshmi Pharma Distributors, Bengaluru",Bengaluru,Karnataka,DEP-CHE,C,30,2021-12-09
+D0058,"Mahavir Pharma, Bengaluru",Bengaluru,Karnataka,DEP-CHE,C,15,2020-12-05
+D0059,"Sri Drug House, Bengaluru",Bengaluru,Karnataka,DEP-CHE,A,45,2021-11-16
+D0060,"Balaji Medi Links, Hyderabad",Hyderabad,Telangana,DEP-HYD,C,15,2022-04-27
+D0061,"Maa Drug House, Hyderabad",Hyderabad,Telangana,DEP-HYD,A,45,2018-01-07
+D0062,"Maa Pharma, Hyderabad",Hyderabad,Telangana,DEP-HYD,B,30,2021-07-09
+D0063,"New Drug House, Hyderabad",Hyderabad,Telangana,DEP-HYD,B,45,2021-08-29
+D0064,"Krishna Medicos, Vijayawada",Vijayawada,Andhra Pradesh,DEP-HYD,A,45,2019-12-14
+D0065,"Krishna Medi Links, Vijayawada",Vijayawada,Andhra Pradesh,DEP-HYD,B,15,2021-05-29
+D0066,"Krishna Healthcare, Vijayawada",Vijayawada,Andhra Pradesh,DEP-HYD,B,30,2023-03-20
+D0067,"Prime Healthcare, Visakhapatnam",Visakhapatnam,Andhra Pradesh,DEP-HYD,B,21,2018-12-14
+D0068,"Krishna Pharma, Visakhapatnam",Visakhapatnam,Andhra Pradesh,DEP-HYD,A,21,2021-06-25
+D0069,"Ganesh Healthcare, Visakhapatnam",Visakhapatnam,Andhra Pradesh,DEP-HYD,A,15,2020-09-29
+D0070,"Om Life Sciences Traders, Warangal",Warangal,Telangana,DEP-HYD,B,21,2022-04-22
+D0071,"Apex Medi Links, Warangal",Warangal,Telangana,DEP-HYD,B,15,2019-03-13
+D0072,"Sunrise Healthcare, Warangal",Warangal,Telangana,DEP-HYD,A,45,2018-07-25
+D0073,"Ganesh Pharma Distributors, Ahmedabad",Ahmedabad,Gujarat,DEP-AHM,B,45,2023-12-16
+D0074,"Balaji Life Sciences Traders, Ahmedabad",Ahmedabad,Gujarat,DEP-AHM,C,45,2024-02-23
+D0075,"Prime Medicos, Ahmedabad",Ahmedabad,Gujarat,DEP-AHM,C,45,2023-01-18
+D0076,"Lakshmi Healthcare, Ahmedabad",Ahmedabad,Gujarat,DEP-AHM,C,30,2023-11-06
+D0077,"Ganesh Drug House, Surat",Surat,Gujarat,DEP-AHM,B,30,2020-08-18
+D0078,"Lakshmi Pharma, Surat",Surat,Gujarat,DEP-AHM,B,15,2019-07-21
+D0079,"Jai Healthcare, Surat",Surat,Gujarat,DEP-AHM,B,21,2020-05-26
+D0080,"Sunrise Medi Links, Vadodara",Vadodara,Gujarat,DEP-AHM,B,45,2022-08-31
+D0081,"Sai Healthcare, Vadodara",Vadodara,Gujarat,DEP-AHM,C,45,2024-07-20
+D0082,"Shree Medi Links, Indore",Indore,Madhya Pradesh,DEP-AHM,B,30,2021-05-08
+D0083,"Mahavir Medi Links, Indore",Indore,Madhya Pradesh,DEP-AHM,B,21,2023-06-23
+D0084,"Ganesh Drug House, Indore",Indore,Madhya Pradesh,DEP-AHM,B,15,2022-05-12
+D0085,"Balaji Medi Links, Indore",Indore,Madhya Pradesh,DEP-AHM,C,45,2019-06-07
+D0086,"Shree Medi Links, Bhopal",Bhopal,Madhya Pradesh,DEP-AHM,B,15,2018-12-10
+D0087,"Sunrise Medicos, Bhopal",Bhopal,Madhya Pradesh,DEP-AHM,C,21,2018-07-25
+D0088,"Lakshmi Medi Links, Bhopal",Bhopal,Madhya Pradesh,DEP-AHM,B,45,2021-08-31
+D0089,"Balaji Medi Links, Bhopal",Bhopal,Madhya Pradesh,DEP-AHM,B,45,2020-10-30

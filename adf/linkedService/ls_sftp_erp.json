@@ -1,0 +1,27 @@
+{
+  "name": "ls_sftp_erp",
+  "properties": {
+    "type": "Sftp",
+    "description": "ERP export server. The nightly ERP job drops one CSV per month-to-date.",
+    "typeProperties": {
+      "host": "<erp-sftp-host>",
+      "port": 22,
+      "skipHostKeyValidation": false,
+      "hostKeyFingerprint": "<host-key-fingerprint>",
+      "authenticationType": "Basic",
+      "userName": "svc_adf_erp",
+      "password": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "ls_keyvault",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "erp-sftp-password"
+      }
+    },
+    "connectVia": {
+      "referenceName": "ir-selfhosted-plant",
+      "type": "IntegrationRuntimeReference"
+    }
+  }
+}

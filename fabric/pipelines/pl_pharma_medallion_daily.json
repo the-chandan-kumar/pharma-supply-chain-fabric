@@ -1,0 +1,235 @@
+{
+  "name": "pl_pharma_medallion_daily",
+  "properties": {
+    "description": "Daily orchestration: bronze -> silver -> gold -> data-quality gate -> semantic model refresh. Runs at 06:30 IST, after the ADF ingestion pipeline has landed the day's files in ADLS (exposed to the Lakehouse as a OneLake shortcut).",
+    "parameters": {
+      "full_reload": {
+        "type": "bool",
+        "defaultValue": false,
+        "description": "true = reprocess every bronze row into silver/gold (batch_id 'full')"
+      },
+      "alert_email": {
+        "type": "string",
+        "defaultValue": "supplychain-data-team@contoso-pharma.example"
+      }
+    },
+    "variables": {
+      "batch_id": {
+        "type": "String"
+      }
+    },
+    "activities": [
+      {
+        "name": "Set batch id",
+        "type": "SetVariable",
+        "typeProperties": {
+          "variableName": "batch_id",
+          "value": {
+            "value": "@if(pipeline().parameters.full_reload, 'full', concat('b', formatDateTime(convertFromUtc(utcnow(), 'India Standard Time'), 'yyyyMMddHHmm')))",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Bronze ingest",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Set batch id",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120
+        },
+        "typeProperties": {
+          "notebookId": "<nb_01_bronze_ingest-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "batch_id": {
+              "value": {
+                "value": "@variables('batch_id')",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "landing_path": {
+              "value": "Files/landing",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Silver transform",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Bronze ingest",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120
+        },
+        "typeProperties": {
+          "notebookId": "<nb_02_silver_transform-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "batch_id": {
+              "value": {
+                "value": "@variables('batch_id')",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Gold model",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Silver transform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120
+        },
+        "typeProperties": {
+          "notebookId": "<nb_03_gold_model-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "near_expiry_days": {
+              "value": "90",
+              "type": "int"
+            }
+          }
+        }
+      },
+      {
+        "name": "DQ checks",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Gold model",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 0
+        },
+        "typeProperties": {
+          "notebookId": "<nb_04_data_quality-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "batch_id": {
+              "value": {
+                "value": "@variables('batch_id')",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "DQ passed?",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "DQ checks",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(json(activity('DQ checks').output.result.exitValue).status, 'PASSED')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Refresh semantic model",
+              "type": "PBISemanticModelRefresh",
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 300
+              },
+              "typeProperties": {
+                "method": "post",
+                "groupId": "<workspace-id>",
+                "datasetId": "<sm_pharma_supply_chain-id>",
+                "commitMode": "Transactional",
+                "waitOnCompletion": true
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "Email DQ failure",
+              "type": "Office365Outlook",
+              "typeProperties": {
+                "inputs": {
+                  "method": "post",
+                  "path": "/v2/Mail",
+                  "body": {
+                    "To": "@pipeline().parameters.alert_email",
+                    "Subject": "@concat('[Pharma pipeline] Data-quality gate FAILED - batch ', variables('batch_id'))",
+                    "Body": "@concat('<p>Critical data-quality checks failed. The semantic model was NOT refreshed, so reports still show the previous day.</p><p>Result: ', activity('DQ checks').output.result.exitValue, '</p><p>See table <b>dq_check_results</b> for details.</p>')",
+                    "Importance": "High"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Email pipeline failure",
+        "type": "Office365Outlook",
+        "dependsOn": [
+          {
+            "activity": "DQ checks",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "inputs": {
+            "method": "post",
+            "path": "/v2/Mail",
+            "body": {
+              "To": "@pipeline().parameters.alert_email",
+              "Subject": "@concat('[Pharma pipeline] Run FAILED - ', pipeline().RunId)",
+              "Body": "@concat('<p>A notebook in pl_pharma_medallion_daily failed for batch ', variables('batch_id'), '. Open the Monitoring hub for the run details.</p>')",
+              "Importance": "High"
+            }
+          }
+        },
+        "description": "Depends on 'DQ checks' being Failed OR Skipped. ADF/Fabric AND-combines multiple dependencies, so wiring 'Failed' from each notebook would only fire if all of them failed. If any earlier notebook fails, DQ checks is Skipped, so this single activity catches every failure."
+      }
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "name": "pl_ingest_pharma_sources",
+  "properties": {
+    "description": "Lands the three source systems in the ADLS Gen2 'landing' container. ERP files are copied incrementally using the file's LastModified time against a watermark; REST APIs are called for the previous day with pagination. Runs daily at 05:30 IST; the Fabric pipeline picks up at 06:30.",
+    "parameters": {
+      "watermark": {
+        "type": "string",
+        "defaultValue": "1900-01-01T00:00:00Z"
+      }
+    },
+    "activities": [
+      {
+        "name": "List ERP files",
+        "type": "GetMetadata",
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "ds_sftp_erp_folder",
+            "type": "DatasetReference"
+          },
+          "fieldList": [
+            "childItems"
+          ]
+        }
+      },
+      {
+        "name": "For each ERP file",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "List ERP files",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('List ERP files').output.childItems",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "Get file details",
+              "type": "GetMetadata",
+              "typeProperties": {
+                "dataset": {
+                  "referenceName": "ds_sftp_erp_file",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "fileName": "@item().name"
+                  }
+                },
+                "fieldList": [
+                  "lastModified",
+                  "size"
+                ]
+              }
+            },
+            {
+              "name": "Changed since watermark?",
+              "type": "IfCondition",
+              "dependsOn": [
+                {
+                  "activity": "Get file details",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "expression": {
+                  "value": "@and(endswith(item().name,'.csv'), greater(ticks(activity('Get file details').output.lastModified), ticks(pipeline().parameters.watermark)))",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "name": "Copy ERP file",
+                    "type": "Copy",
+                    "policy": {
+                      "retry": 2,
+                      "retryIntervalInSeconds": 60
+                    },
+                    "typeProperties": {
+                      "source": {
+                        "type": "BinarySource",
+                        "storeSettings": {
+                          "type": "SftpReadSettings"
+                        }
+                      },
+                      "sink": {
+                        "type": "BinarySink",
+                        "storeSettings": {
+                          "type": "AzureBlobFSWriteSettings"
+                        }
+                      }
+                    },
+                    "inputs": [
+                      {
+                        "referenceName": "ds_sftp_erp_file",
+                        "type": "DatasetReference",
+                        "parameters": {
+                          "fileName": "@item().name"
+                        }
+                      }
+                    ],
+                    "outputs": [
+                      {
+                        "referenceName": "ds_adls_landing_binary",
+                        "type": "DatasetReference",
+                        "parameters": {
+                          "folder": "erp_sales_orders",
+                          "fileName": "@item().name"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Copy WMS inventory",
+        "type": "Copy",
+        "policy": {
+          "retry": 2,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "source": {
+            "type": "RestSource",
+            "httpRequestTimeout": "00:02:00",
+            "requestInterval": "00.00:00:00.200",
+            "paginationRules": {
+              "AbsoluteUrl": "$.nextLink"
+            }
+          },
+          "sink": {
+            "type": "JsonSink",
+            "formatSettings": {
+              "type": "JsonWriteSettings",
+              "filePattern": "setOfObjects"
+            },
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          }
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_rest_wms_inventory",
+            "type": "DatasetReference",
+            "parameters": {
+              "fromDate": "@formatDateTime(adddays(convertFromUtc(utcnow(),'India Standard Time'),-1),'yyyy-MM-dd')",
+              "toDate": "@formatDateTime(convertFromUtc(utcnow(),'India Standard Time'),'yyyy-MM-dd')"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_adls_landing_json",
+            "type": "DatasetReference",
+            "parameters": {
+              "folder": "wms_inventory",
+              "fileName": "wms_inventory_@formatDateTime(convertFromUtc(utcnow(),'India Standard Time'),'yyyyMMdd').jsonl"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Copy cold-chain shipments",
+        "type": "Copy",
+        "policy": {
+          "retry": 2,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "source": {
+            "type": "RestSource",
+            "httpRequestTimeout": "00:02:00",
+            "paginationRules": {
+              "AbsoluteUrl": "$.nextLink"
+            }
+          },
+          "sink": {
+            "type": "JsonSink",
+            "formatSettings": {
+              "type": "JsonWriteSettings",
+              "filePattern": "arrayOfObjects"
+            },
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          }
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_rest_coldchain_shipments",
+            "type": "DatasetReference",
+            "parameters": {
+              "fromDate": "@formatDateTime(adddays(convertFromUtc(utcnow(),'India Standard Time'),-1),'yyyy-MM-dd')",
+              "toDate": "@formatDateTime(convertFromUtc(utcnow(),'India Standard Time'),'yyyy-MM-dd')"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_adls_landing_json",
+            "type": "DatasetReference",
+            "parameters": {
+              "folder": "coldchain_shipments",
+              "fileName": "shipments_@formatDateTime(convertFromUtc(utcnow(),'India Standard Time'),'yyyyMMdd').json"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ds_rest_wms_inventory",
+  "properties": {
+    "type": "RestResource",
+    "linkedServiceName": {
+      "referenceName": "ls_rest_wms",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "fromDate": {
+        "type": "string"
+      },
+      "toDate": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "relativeUrl": {
+        "value": "inventory/snapshots?from=@{dataset().fromDate}&to=@{dataset().toDate}",
+        "type": "Expression"
+      }
+    }
+  }
+}

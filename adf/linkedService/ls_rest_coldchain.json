@@ -1,0 +1,22 @@
+{
+  "name": "ls_rest_coldchain",
+  "properties": {
+    "type": "RestService",
+    "description": "Cold-chain logger platform REST API (shipment telemetry).",
+    "typeProperties": {
+      "url": "https://<coldchain-api-host>/api/v1/",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous",
+      "authHeaders": {
+        "x-api-key": {
+          "type": "AzureKeyVaultSecret",
+          "store": {
+            "referenceName": "ls_keyvault",
+            "type": "LinkedServiceReference"
+          },
+          "secretName": "coldchain-api-key"
+        }
+      }
+    }
+  }
+}

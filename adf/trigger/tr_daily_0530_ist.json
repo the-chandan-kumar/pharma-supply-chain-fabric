@@ -1,0 +1,34 @@
+{
+  "name": "tr_daily_0530_ist",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "runtimeState": "Started",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl_ingest_pharma_sources",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "watermark": "@{adddays(trigger().scheduledTime,-1)}"
+        }
+      }
+    ],
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2025-04-01T05:30:00",
+        "timeZone": "India Standard Time",
+        "schedule": {
+          "hours": [
+            5
+          ],
+          "minutes": [
+            30
+          ]
+        }
+      }
+    }
+  }
+}

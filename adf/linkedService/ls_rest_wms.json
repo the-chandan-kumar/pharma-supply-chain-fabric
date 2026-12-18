@@ -1,0 +1,22 @@
+{
+  "name": "ls_rest_wms",
+  "properties": {
+    "type": "RestService",
+    "description": "Warehouse Management System REST API (weekly inventory snapshots).",
+    "typeProperties": {
+      "url": "https://<wms-api-host>/api/v1/",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous",
+      "authHeaders": {
+        "x-api-key": {
+          "type": "AzureKeyVaultSecret",
+          "store": {
+            "referenceName": "ls_keyvault",
+            "type": "LinkedServiceReference"
+          },
+          "secretName": "wms-api-key"
+        }
+      }
+    }
+  }
+}

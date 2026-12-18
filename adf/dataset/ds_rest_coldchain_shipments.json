@@ -1,0 +1,24 @@
+{
+  "name": "ds_rest_coldchain_shipments",
+  "properties": {
+    "type": "RestResource",
+    "linkedServiceName": {
+      "referenceName": "ls_rest_coldchain",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "fromDate": {
+        "type": "string"
+      },
+      "toDate": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "relativeUrl": {
+        "value": "shipments?dispatchedFrom=@{dataset().fromDate}&dispatchedTo=@{dataset().toDate}",
+        "type": "Expression"
+      }
+    }
+  }
+}
